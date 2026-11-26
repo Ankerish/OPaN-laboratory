@@ -24,10 +24,6 @@ sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak
 sudo nano /etc/apt/sources.list
 ```
 
-**Рис. 1.1 — Резервная копия файла `sources.list`**
-
-![](screenshots/01.png)
-
 В системе используется Debian GNU/Linux 13 (Trixie). В файле присутствуют официальные репозитории Debian:
 
 ```text
@@ -450,7 +446,7 @@ sudo ifconfig
 Для проверки доступности шлюза:
 
 ```bash
-ping -c 4 <адрес_шлюза>
+ping -c 4 <192.168.0.1>
 ```
 
 Для проверки доступа в Интернет:
