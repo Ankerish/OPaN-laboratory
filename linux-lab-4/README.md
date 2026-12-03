@@ -32,7 +32,7 @@ hostname && whoami && lsb_release -a
 
 **Рис. 1. Имя хоста, пользователь и версия ОС**
 
-> **[Вставить скриншот выполнения hostname && whoami && lsb_release -a]**
+![скриншот выполнения hostname && whoami && lsb_release -a](screenshots/01.png)
 
 ---
 
@@ -87,7 +87,7 @@ Status: inactive
 
 **Рис. 2. Установка UFW и первоначальный статус**
 
-> **[Вставить скриншот установки UFW и выполнения sudo ufw status]**
+![скриншот установки UFW и выполнения sudo ufw status](screenshots/02.png)
 
 ## 1.2. Настройка политик и правил
 
@@ -129,7 +129,7 @@ sudo ufw enable
 
 **Рис. 3. Настройка правил и включение UFW**
 
-> **[Вставить скриншот выполнения команд настройки UFW]**
+![скриншот выполнения команд настройки UFW](screenshots/03.png)
 
 ## 1.3. Проверка настроек UFW
 
@@ -148,7 +148,7 @@ sudo ufw status numbered
 
 **Рис. 4. Статус файрвола и разрешённые подключения**
 
-> **[Вставить скриншот sudo ufw status verbose и sudo ufw status numbered]**
+![скриншот sudo ufw status verbose и sudo ufw status numbered](screenshots/04.png)
 
 ## 1.4. Проверка через iptables
 
@@ -166,7 +166,7 @@ sudo iptables -L -n -v
 
 **Рис. 5. Правила файрвола в iptables**
 
-> **[Вставить скриншот sudo iptables -L -n -v]**
+![скриншот sudo iptables -L -n -v](screenshots/05.png)
 
 ---
 
@@ -221,7 +221,7 @@ systemctl list-timers | grep apt
 
 **Рис. 6. Состояние автоматических обновлений и таймеров APT**
 
-> **[Вставить скриншот systemctl status unattended-upgrades и systemctl list-timers | grep apt]**
+![скриншот systemctl status unattended-upgrades и systemctl list-timers | grep apt](screenshots/06.png)
 
 ---
 
@@ -254,7 +254,7 @@ systemctl status fail2ban
 
 **Рис. 7. Служба Fail2ban запущена**
 
-> **[Вставить скриншот systemctl status fail2ban]**
+![скриншот systemctl status fail2ban](screenshots/07.png)
 
 ## 2.5. Настройка Fail2ban
 
@@ -283,7 +283,7 @@ backend = systemd
 
 **Рис. 8. Конфигурация jail.local**
 
-> **[Вставить скриншот содержимого /etc/fail2ban/jail.local]**
+![скриншот содержимого /etc/fail2ban/jail.local](screenshots/08.png)
 
 ## 2.6. Проверка Fail2ban
 
@@ -307,7 +307,7 @@ sudo fail2ban-client status sshd
 
 **Рис. 9. Активная защита SSH**
 
-> **[Вставить скриншот sudo fail2ban-client status sshd]**
+![скриншот sudo fail2ban-client status sshd](screenshots/09.png)
 
 Дополнительно можно посмотреть журнал:
 
@@ -317,7 +317,7 @@ sudo tail -n 20 /var/log/fail2ban.log
 
 **Рис. 10. Журнал работы Fail2ban**
 
-> **[Вставить скриншот tail -n 20 /var/log/fail2ban.log]**
+![скриншот tail -n 20 /var/log/fail2ban.log](screenshots/10.png)
 
 ---
 
@@ -377,7 +377,7 @@ VirtualBox
 
 **Рис. 11. Дополнительный виртуальный диск в настройках VirtualBox**
 
-> **[Вставить скриншот настроек VirtualBox с новым диском]**
+![скриншот настроек VirtualBox с новым диском](screenshots/11.png)
 
 ## 3.2. Проверка нового диска
 
@@ -399,7 +399,7 @@ sudo fdisk -l
 
 **Рис. 12. Обнаружение дополнительного диска**
 
-> **[Вставить скриншот lsblk или sudo fdisk -l, где виден /dev/sdb]**
+![скриншот lsblk или sudo fdisk -l, где виден /dev/sdb](screenshots/12.png)
 
 ## 3.3. Создание раздела
 
@@ -434,11 +434,7 @@ lsblk
 
 **Рис. 13. Создание раздела /dev/sdb1**
 
-> **[Вставить скриншот работы fdisk]**
-
-**Рис. 14. Созданный раздел /dev/sdb1**
-
-> **[Вставить скриншот lsblk после создания раздела]**
+![скриншот работы fdisk](screenshots/13.png)
 
 ## 3.4. Форматирование в ext4 и монтирование
 
@@ -466,9 +462,9 @@ sudo mount /dev/sdb1 /mnt/storage
 df -hT /mnt/storage
 ```
 
-**Рис. 15. Форматирование, монтирование и проверка диска**
+**Рис. 14. Форматирование, монтирование и проверка диска**
 
-> **[Вставить скриншот mkfs.ext4, mount и df -hT /mnt/storage]**
+![скриншот mkfs.ext4, mount и df -hT /mnt/storage](screenshots/14.png)
 
 ## 3.5. Автоматическое монтирование через fstab
 
@@ -499,9 +495,9 @@ UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx /mnt/storage ext4 defaults,nofail 0 2
 | 5 | `0` | dump не используется |
 | 6 | `2` | порядок проверки файловой системы |
 
-**Рис. 16. Настройка автоматического монтирования в /etc/fstab**
+**Рис. 15. Настройка автоматического монтирования в /etc/fstab**
 
-> **[Вставить скриншот содержимого /etc/fstab с добавленной строкой]**
+![скриншот содержимого /etc/fstab с добавленной строкой](screenshots/15.png)
 
 ## 3.6. Проверка fstab
 
@@ -517,9 +513,9 @@ findmnt /mnt/storage
 
 Если ошибок нет, запись в `fstab` настроена правильно.
 
-**Рис. 17. Проверка автоматического монтирования**
+**Рис. 16. Проверка автоматического монтирования**
 
-> **[Вставить скриншот выполнения команд проверки fstab]**
+![скриншот выполнения команд проверки fstab](screenshots/16.png)
 
 ## 3.7. Проверка после перезагрузки
 
@@ -543,9 +539,9 @@ lsblk
 
 Если `/mnt/storage` отображается, автоматическое монтирование работает.
 
-**Рис. 18. Автоматическое монтирование после перезагрузки**
+**Рис. 17. Автоматическое монтирование после перезагрузки**
 
-> **[Вставить скриншот df -h и lsblk после перезагрузки]**
+![скриншот df -h и lsblk после перезагрузки](screenshots/17.png)
 
 ---
 
@@ -571,9 +567,9 @@ df -hT
 df -i
 ```
 
-**Рис. 19. Использование дискового пространства**
+**Рис. 18. Использование дискового пространства**
 
-> **[Вставить скриншот df -h, df -hT и df -i]**
+![скриншот df -h, df -hT и df -i](screenshots/18.png)
 
 Проверяем файловые системы и UUID:
 
@@ -581,9 +577,9 @@ df -i
 lsblk -f
 ```
 
-**Рис. 20. Информация о файловых системах и UUID**
+**Рис. 19. Информация о файловых системах и UUID**
 
-> **[Вставить скриншот lsblk -f]**
+![скриншот lsblk -f](screenshots/19.png)
 
 Проверяем разделы дополнительного диска:
 
@@ -591,9 +587,9 @@ lsblk -f
 sudo fdisk -l /dev/sdb
 ```
 
-**Рис. 21. Таблица разделов дополнительного диска**
+**Рис. 20. Таблица разделов дополнительного диска**
 
-> **[Вставить скриншот sudo fdisk -l /dev/sdb]**
+![скриншот sudo fdisk -l /dev/sdb](screenshots/20.png)
 
 ## 4.2. Поиск занимающих место каталогов
 
@@ -615,9 +611,9 @@ sudo du -ah /var 2>/dev/null | sort -rh | head -10
 - `sort -rh` — сортирует результаты по размеру;
 - `head -10` — выводит 10 первых результатов.
 
-**Рис. 22. Самые большие файлы и каталоги**
+**Рис. 21. Самые большие файлы и каталоги**
 
-> **[Вставить скриншот выполнения команды du]**
+![скриншот выполнения команды du](screenshots/21.png)
 
 ---
 
@@ -665,9 +661,9 @@ bash -n /usr/local/bin/disk_alert.sh
 
 Если команда ничего не вывела, синтаксис скрипта корректен.
 
-**Рис. 23. Скрипт disk_alert.sh**
+**Рис. 22. Скрипт disk_alert.sh**
 
-> **[Вставить скриншот содержимого скрипта и результата bash -n]**
+![скриншот содержимого скрипта и результата bash -n](screenshots/22.png)
 
 ---
 
@@ -701,9 +697,9 @@ sudo crontab -e
 sudo crontab -l
 ```
 
-**Рис. 24. Задание cron для проверки дискового пространства**
+**Рис. 23. Задание cron для проверки дискового пространства**
 
-> **[Вставить скриншот sudo crontab -l]**
+![скриншот sudo crontab -l](screenshots/23.png)
 
 ---
 
@@ -729,9 +725,9 @@ sudo fallocate -l 800M /mnt/storage/bigfile.bin
 df -h /mnt/storage
 ```
 
-**Рис. 25. Заполнение дополнительного диска более чем на 80 %**
+**Рис. 24. Заполнение дополнительного диска более чем на 80 %**
 
-> **[Вставить скриншот df -h /mnt/storage с заполнением ≥ 80 %]**
+![скриншот df -h /mnt/storage с заполнением ≥ 80 %](screenshots/24.png)
 
 После запуска cron проверяем лог:
 
@@ -745,9 +741,9 @@ sudo cat /var/log/disk_alert.log
 WARNING: partition /mnt/storage filled to 80%
 ```
 
-**Рис. 26. Предупреждение о заполнении диска**
+**Рис. 25. Предупреждение о заполнении диска**
 
-> **[Вставить скриншот cat /var/log/disk_alert.log]**
+![скриншот cat /var/log/disk_alert.log](screenshots/25.png)
 
 Также можно проверить системный журнал:
 
@@ -755,9 +751,9 @@ WARNING: partition /mnt/storage filled to 80%
 sudo journalctl -t disk_alert
 ```
 
-**Рис. 27. Сообщение disk_alert в системном журнале**
+**Рис. 26. Сообщение disk_alert в системном журнале**
 
-> **[Вставить скриншот journalctl -t disk_alert]**
+![скриншот journalctl -t disk_alert](screenshots/26.png)
 
 ---
 
@@ -775,9 +771,9 @@ sudo rm /mnt/storage/bigfile.bin
 df -h /mnt/storage
 ```
 
-**Рис. 28. Освобождение места после удаления тестового файла**
+**Рис. 27. Освобождение места после удаления тестового файла**
 
-> **[Вставить скриншот df -h /mnt/storage после удаления bigfile.bin]**
+![скриншот df -h /mnt/storage после удаления bigfile.bin](screenshots/27.png)
 
 ---
 
