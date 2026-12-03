@@ -157,14 +157,14 @@ Ph
 set -e
 
 if [ "$EUID" -ne 0 ]; then
-    echo "Запустите скрипт через sudo: sudo ./install_packages.sh"
+    echo "Run the script: sudo ./install_packages.sh"
     exit 1
 fi
 
 apt update
 apt install -y vim curl net-tools apache2
 
-echo "Все пакеты успешно установлены."
+echo "All packages are installed."
 ```
 
 Принцип работы скрипта:
