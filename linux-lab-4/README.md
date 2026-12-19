@@ -745,10 +745,6 @@ sudo cat /var/log/disk_alert.log
 WARNING: partition /mnt/storage filled to 80%
 ```
 
-**Рис. 25. Предупреждение о заполнении диска**
-
-![скриншот cat /var/log/disk_alert.log](screenshots/25.png)
-
 Также можно проверить системный журнал:
 
 ```bash
@@ -757,7 +753,7 @@ sudo journalctl -t disk_alert
 
 **Рис. 26. Сообщение disk_alert в системном журнале**
 
-![скриншот journalctl -t disk_alert](screenshots/26.png)
+![скриншот journalctl -t disk_alert](screenshots/25.png)
 
 ---
 
@@ -777,7 +773,7 @@ df -h /mnt/storage
 
 **Рис. 27. Освобождение места после удаления тестового файла**
 
-![скриншот df -h /mnt/storage после удаления bigfile.bin](screenshots/27.png)
+![скриншот df -h /mnt/storage после удаления bigfile.bin](screenshots/26.png)
 
 ---
 
