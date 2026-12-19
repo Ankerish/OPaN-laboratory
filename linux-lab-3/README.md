@@ -149,24 +149,6 @@ ifconfi g
 nano install_packages.sh
 ```
 
-Содержимое скрипта:
-
-```bash
-Ph
-
-set -e
-
-if [ "$EUID" -ne 0 ]; then
-    echo "Run the script: sudo ./install_packages.sh"
-    exit 1
-fi
-
-apt update
-apt install -y vim curl net-tools apache2
-
-echo "All packages are installed."
-```
-
 Принцип работы скрипта:
 
 - `set -e` — прекращает выполнение при возникновении ошибки;
@@ -379,7 +361,7 @@ sudo nano /etc/network/interfaces
 
 ![скриншот](screenshots/18.png)
 
-Файл `/etc/networkыгвыгв/interfaces` используется для описания сетевых интерфейсов, если управление сетью выполняется через `ifupdown`.
+Файл `/etc/network/interfaces` используется для описания сетевых интерфейсов, если управление сетью выполняется через `ifupdown`.
 
 Если основной интерфейс в данном файле отсутствует и сеть управляется другим менеджером, например NetworkManager, изменять файл не требуется.
 
