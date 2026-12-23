@@ -106,37 +106,6 @@ ping -c 4 192.168.0.142
 
 ---
 
-# 3. Настройка SSH
-
-SSH используется для удалённого подключения к другой виртуальной машине.
-
-## 3.1. Установка SSH на VM1
-
-На VM1:
-
-```bash
-sudo apt update
-sudo apt install -y openssh-server
-```
-
-Проверяем запуск службы:
-
-```bash
-sudo systemctl enable --now ssh
-```
-
-Проверяем состояние:
-
-```bash
-sudo systemctl status ssh
-```
-
-**Скриншот 5 — Состояние SSH на VM1**
-
-![скриншот](screenshots/05.png)
-
----
-
 ## 3.2. Установка SSH на VM2
 
 На VM2:
@@ -160,7 +129,7 @@ sudo systemctl status ssh
 
 **Скриншот 6 — Состояние SSH на VM2**
 
-![скриншот](screnshots/06.png)
+![скриншот](screenshots/05.png)
 
 ---
 
@@ -176,7 +145,7 @@ ssh artem@192.168.0.142
 
 **Скриншот 7 — SSH-подключение к VM1**
 
-![скриншот](screenshots/07.png)
+![скриншот](screenshots/06.png)
 
 После подключения можно проверить имя компьютера:
 
@@ -229,7 +198,7 @@ sudo ufw status verbose
 
 **Скриншот 8 — Состояние UFW**
 
-![скриншот](screenshots/08.png)
+![скриншот](screenshots/07.png)
 
 Таким образом, входящие соединения по умолчанию запрещены, а необходимые сервисы SSH и HTTP разрешены.
 
@@ -247,7 +216,7 @@ sudo systemctl status apache2
 
 **Скриншот 9 — Состояние Apache**
 
-![скриншот](screenshots.09png)
+![скриншот](screenshots/08.png)
 
 Также можно проверить автоматический запуск:
 
@@ -275,7 +244,7 @@ curl http://localhost
 
 **Скриншот 10 — Проверка Apache через localhost**
 
-![скриншот](screenshots/10.png)
+![скриншот](screenshots/09.png)
 
 ---
 
@@ -314,7 +283,7 @@ curl http://localhost
 
 **Скриншот 11 — Собственная HTML-страница**
 
-![скриншот](screenshots/11.png)
+![скриншот](screenshots/10.png)
 
 ---
 
@@ -332,7 +301,7 @@ curl http://192.168.0.142
 
 **Скриншот 12 — Получение страницы Apache с VM2**
 
-![скриншот](screenshots/12.png)
+![скриншот](screenshots/11.png)
 
 Это подтверждает, что VM2 может обращаться к веб-серверу VM1 по сети.
 
@@ -360,7 +329,7 @@ ping -c 2 web.lab.local
 
 **Скриншот 13 — Проверка имени web.lab.local**
 
-![скриншот](screenshots/13.png)
+![скриншот](screenshots/12.png)
 
 После этого проверяем Apache:
 
@@ -370,7 +339,7 @@ curl http://web.lab.local
 
 **Скриншот 14 — Обращение к Apache по имени**
 
-![скриншот](screenshots/14.png)
+![скриншот](screenshots/13.png)
 
 Таким образом, имя `web.lab.local` сопоставляется с IP-адресом `192.168.0.142`.
 
@@ -445,7 +414,7 @@ sudo systemctl status nfs-kernel-server
 
 **Скриншот 15 — Работа NFS-сервера**
 
-![скриншот](screenshots/15.png)
+![скриншот](screenshots/14.png)
 
 ---
 
